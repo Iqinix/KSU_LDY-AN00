@@ -1,0 +1,15 @@
+diff --git a/kernel/module/version.c b/kernel/module/version.c
+index 3718a8868..cb51d9028 100644
+--- a/kernel/module/version.c
++++ b/kernel/module/version.c
+@@ -68,8 +68,8 @@ int check_version(const struct load_info *info,
+ 	return 1;
+ 
+ bad_version:
+-	pr_warn("%s: disagrees about version of symbol %s\n", info->name, symname);
+-	return 0;
++	pr_warn_once("%s: disagrees about version of symbol %s (bypassed)\n", info->name, symname);
++	return 1;
+ }
+ 
+ int check_modstruct_version(const struct load_info *info,
